@@ -19,13 +19,13 @@
   },
   "dependencies": {
     "@s-yoshiki/cdk-ses-mail-catcher": "workspace:*",
-    "aws-cdk-lib": "2.268.0",
+    "aws-cdk-lib": "2.279.0",
     "constructs": "10.8.1"
   },
   "devDependencies": {
-    "@types/node": "^26.4.1",
-    "aws-cdk": "^2.268.0",
-    "oxlint": "^1.81.0",
-    "typescript": "~7.0.2"
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1151.0",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2"
   }
 }
