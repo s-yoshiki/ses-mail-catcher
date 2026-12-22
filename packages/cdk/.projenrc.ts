@@ -54,7 +54,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   publishTasks: true,
   releaseToNpm: true,
   repositoryUrl: 'https://github.com/s-yoshiki/ses-mail-catcher.git',
-  typescriptVersion: '~7.0.2',
+  typescriptVersion: '~7.1.2',
   workflowPackageCache: true,
 
   // defaultReleaseBranch: "main",  /* The name of the main release branch. */
