@@ -3,12 +3,12 @@ const project = new awscdk.AwsCdkConstructLibrary({
   author: 'Yoshiki Shinagawa',
   authorAddress: 's.yoshiki1123@gmail.com',
   bumpPackage: 'commit-and-tag-version@^13',
-  cdkVersion: '2.268.0',
+  cdkVersion: '2.279.0',
   constructsVersion: '10.8.1',
   description:
     'AWS CDK Construct Library for capturing and inspecting emails sent through Amazon SES',
   homepage: 'https://github.com/s-yoshiki/ses-mail-catcher',
-  jsiiVersion: '~6.0.12',
+  jsiiVersion: '~7.1.2',
   keywords: [
     'aws-cdk',
     'aws-ses',
@@ -25,18 +25,18 @@ const project = new awscdk.AwsCdkConstructLibrary({
   packageManager: javascript.NodePackageManager.PNPM,
   pnpmVersion: '11.25.0',
   projenCommand: 'projen --no-post',
-  projenVersion: '^0.103.19',
+  projenVersion: '^0.105.43',
   devDeps: [
-    '@types/node@^26.4.1',
-    'commit-and-tag-version@^13.1.2',
-    'jsii-diff@^1.140.0',
-    'jsii-docgen@^10.12.6',
-    'jsii-pacmak@^1.140.0',
-    'oxlint@^1.81.0',
+    '@types/node@^26.6.12',
+    'commit-and-tag-version@^13.6.2',
+    'jsii-diff@^1.500.0',
+    'jsii-docgen@^10.14.0',
+    'jsii-pacmak@^1.145.0',
+    'oxlint@^1.99.0',
     '@ses-mail-catcher/cdk-mail-handler@workspace:*',
     '@ses-mail-catcher/cdk-viewer-handler@workspace:*',
-    'tsx@^4.23.13',
-    'vitest@^5.0.0',
+    'tsx@^4.23.16',
+    'vitest@^5.1.2',
   ],
   eslint: false,
   jest: false,
@@ -63,10 +63,9 @@ const project = new awscdk.AwsCdkConstructLibrary({
   // packageName: undefined,        /* The "name" in package.json. */
 });
 
-// jsii currently requires the 6.x toolchain, while jsii-rosetta can be kept at
-// its latest compatible patch release independently of the jsii compiler.
+// Keep jsii-rosetta on the same compatible major as the jsii compiler.
 project.deps.removeDependency('jsii-rosetta');
-project.addDevDeps('jsii-rosetta@~6.0.13');
+project.addDevDeps('jsii-rosetta@~7.1.2');
 project.package.addField('type', 'module');
 project.tsconfig?.file.addOverride('compilerOptions.module', 'NodeNext');
 project.tsconfig?.file.addOverride('compilerOptions.moduleResolution', 'NodeNext');
