@@ -39,11 +39,27 @@ const copyViewer = async () => {
   console.log(`[copy-viewer-assets] copied ${source} -> ${target}`);
 };
 
+const findLicenseFile = async (directory) => {
+  let current = directory;
+  while (true) {
+    const licensePath = join(current, 'LICENSE.txt');
+    try {
+      await stat(licensePath);
+      return licensePath;
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+    }
+
+    const parent = dirname(current);
+    if (parent === current) throw new Error('Could not find the postal-mime license file');
+    current = parent;
+  }
+};
+
 const vendorPostalMime = async () => {
   // The CommonJS build is a self-contained set of files that require each
   // other relatively, so copying the directory is enough.
   const distDirectory = dirname(require.resolve('postal-mime'));
-  const packageDirectory = dirname(distDirectory);
   const target = join(libRoot, 'vendor', 'postal-mime');
 
   await rm(target, { recursive: true, force: true });
@@ -56,7 +72,7 @@ const vendorPostalMime = async () => {
   }
   // MIT-0 does not require the notice, but keeping it makes the provenance of
   // the vendored files obvious.
-  await cp(join(packageDirectory, 'LICENSE.txt'), join(target, 'LICENSE.txt'));
+  await cp(await findLicenseFile(distDirectory), join(target, 'LICENSE.txt'));
 
   console.log(`[copy-viewer-assets] vendored postal-mime -> ${target}`);
 };
