@@ -9,7 +9,7 @@ const bootstrap = async (): Promise<void> => {
   if (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MOCKS === 'true') {
     const { worker } = await import('./mocks/browser.js');
     await worker.start({
-      onUnhandledRequest: 'bypass',
+      onUnhandledFrame: 'bypass',
       serviceWorker: { url: './mockServiceWorker.js' },
     });
   }
