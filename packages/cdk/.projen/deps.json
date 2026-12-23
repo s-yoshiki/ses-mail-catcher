@@ -12,12 +12,12 @@
     },
     {
       "name": "@types/node",
-      "version": "^26.4.1",
+      "version": "^26.6.12",
       "type": "build"
     },
     {
       "name": "commit-and-tag-version",
-      "version": "^13.1.2",
+      "version": "^13.6.2",
       "type": "build"
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       "name": "jsii-docgen",
-      "version": "^10.12.6",
+      "version": "^10.14.0",
       "type": "build"
     },
     {
@@ -35,27 +35,27 @@
     },
     {
       "name": "jsii-rosetta",
-      "version": "~6.0.13",
+      "version": "~7.1.2",
       "type": "build"
     },
     {
       "name": "jsii",
-      "version": "~6.0.12",
+      "version": "~7.1.2",
       "type": "build"
     },
     {
       "name": "oxlint",
-      "version": "^1.81.0",
+      "version": "^1.99.0",
       "type": "build"
     },
     {
       "name": "projen",
-      "version": "^0.103.19",
+      "version": "^0.105.43",
       "type": "build"
     },
     {
       "name": "tsx",
-      "version": "^4.23.13",
+      "version": "^4.23.16",
       "type": "build"
     },
     {
@@ -65,12 +65,12 @@
     },
     {
       "name": "vitest",
-      "version": "^5.0.0",
+      "version": "^5.1.2",
       "type": "build"
     },
     {
       "name": "aws-cdk-lib",
-      "version": "^2.268.0",
+      "version": "^2.279.0",
       "type": "peer"
     },
     {
