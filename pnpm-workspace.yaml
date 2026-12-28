@@ -29,7 +29,7 @@ catalog:
   'commit-and-tag-version': '^13.1.2'
   'constructs': '10.8.1'
   'jsii': '~6.0.12'
-  'jsii-diff': '^1.140.0'
+  'jsii-diff': '^1.501.0'
   'jsii-docgen': '^10.12.6'
   'jsii-pacmak': '^1.140.0'
   'jsii-rosetta': '~6.0.13'
@@ -37,12 +37,12 @@ catalog:
   'oxfmt': 0.84.0
   'oxlint': 1.99.0
   'turbo': 2.11.17
-  'postal-mime': ^4.2.2
-  'projen': '^0.103.19'
+  'postal-mime': ^4.3.0
+  'projen': '^0.105.46'
   'react': ^19.3.1
   'react-dom': ^19.3.1
   'tsx': ^4.23.16
   'typescript': '~7.1.2'
-  'vite': ^8.4.5
+  'vite': ^8.4.6
   'vitest': ^5.1.2
   'zod': ^4.6.7
