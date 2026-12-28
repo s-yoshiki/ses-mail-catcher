@@ -11,7 +11,7 @@
     "send": "pnpm run build && node --env-file=.env lib/send-mail.js"
   },
   "dependencies": {
-    "@aws-sdk/client-sesv2": "^3.1195.0"
+    "@aws-sdk/client-sesv2": "^3.1197.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
