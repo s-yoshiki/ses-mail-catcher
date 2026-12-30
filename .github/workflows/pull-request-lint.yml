@@ -12,10 +12,21 @@ on:
       - ready_for_review
       - edited
   merge_group: {}
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner for Ubuntu jobs. Automatic runs use Ubicloud by default; set ACTIONS_RUNNER to override them.
+        required: true
+        type: choice
+        options:
+          - ubicloud-standard-2
+          - ubicloud-standard-4
+          - ubuntu-latest
+        default: ubicloud-standard-2
 jobs:
   validate:
     name: Validate PR title
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || vars.ACTIONS_RUNNER || 'ubicloud-standard-2' }}
     permissions:
       pull-requests: write
     if: (github.event_name == 'pull_request' || github.event_name == 'pull_request_target')
