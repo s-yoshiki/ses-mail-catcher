@@ -3,13 +3,23 @@
 
 name: upgrade-main
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner for Ubuntu jobs. Automatic runs use Ubicloud by default; set ACTIONS_RUNNER to override them.
+        required: true
+        type: choice
+        options:
+          - ubicloud-standard-2
+          - ubicloud-standard-4
+          - ubuntu-latest
+        default: ubicloud-standard-2
   schedule:
     - cron: 0 0 * * *
 jobs:
   upgrade:
     name: Upgrade
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || vars.ACTIONS_RUNNER || 'ubicloud-standard-2' }}
     permissions:
       contents: read
     outputs:
@@ -56,7 +66,7 @@ jobs:
   pr:
     name: Create Pull Request
     needs: upgrade
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || vars.ACTIONS_RUNNER || 'ubicloud-standard-2' }}
     permissions:
       contents: read
     if: ${{ needs.upgrade.outputs.patch_created }}
